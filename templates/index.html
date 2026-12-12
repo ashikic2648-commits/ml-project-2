@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MC6106 ML Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('index') }}" aria-label="Dashboard home">
+      <span class="brand-mark">ML</span>
+      <span><strong>MC6106</strong><small>Assignment Dashboard</small></span>
+    </a>
+    <nav aria-label="Assignment questions">
+      <a class="nav-link" href="#question-1"><span>01</span>Random Forest</a>
+      <a class="nav-link" href="#question-2"><span>02</span>Graph Networks</a>
+      <a class="nav-link" href="#question-3"><span>03</span>Clustering</a>
+    </nav>
+    <div class="dataset-status">
+      <span class="status-dot"></span>
+      <div><strong>Dataset ready</strong><small>Breast Cancer Wisconsin</small></div>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">MCA · Machine Learning</p>
+        <h1>Assignment Dashboard</h1>
+      </div>
+      <div class="topbar-badge"><span>MC6106</span></div>
+    </header>
+
+    <main>
+      <section class="summary" aria-label="Dataset summary">
+        <div class="summary-card"><div class="summary-icon">D</div><div><small>Dataset rows</small><strong>{{ dataset_rows }}</strong></div></div>
+        <div class="summary-card"><div class="summary-icon">F</div><div><small>Numeric features</small><strong>{{ feature_count }}</strong></div></div>
+        <div class="summary-card"><div class="summary-icon">Q</div><div><small>Assignment questions</small><strong>{{ question_count }}</strong></div></div>
+      </section>
+
+      <section class="question-grid" aria-label="Assignment questions">
+        <article class="question-card" id="question-1">
+          <div class="card-heading">
+            <span class="question-number">01</span>
+            <div><p class="card-label">Classification</p><h2>Random Forest</h2></div>
+          </div>
+          <p class="card-description">Diagnose malignant or benign results using Random Forest classification.</p>
+          <div class="method-tags"><span>Diagnosis target</span><span>30 features</span><span>80/20 split</span></div>
+          <form action="{{ url_for('run_random_forest') }}" method="post">
+            <button type="submit">Run Question 1</button>
+          </form>
+        </article>
+
+        <article class="question-card" id="question-2">
+          <div class="card-heading">
+            <span class="question-number">02</span>
+            <div><p class="card-label">Probabilistic Models</p><h2>Bayesian &amp; Markov</h2></div>
+          </div>
+          <p class="card-description">Discretise fixed features and compare Bayesian and Markov network inference.</p>
+          <div class="method-tags"><span>3 features</span><span>Discretised</span><span>Inference</span></div>
+          <form action="{{ url_for('run_graphical_models') }}" method="post">
+            <button type="submit">Run Question 2</button>
+          </form>
+        </article>
+
+        <article class="question-card" id="question-3">
+          <div class="card-heading">
+            <span class="question-number">03</span>
+            <div><p class="card-label">Clustering</p><h2>K-Means &amp; EM</h2></div>
+          </div>
+          <p class="card-description">Standardise numeric features and compare 2-cluster K-Means and EM models.</p>
+          <div class="method-tags"><span>2 features</span><span>Standardised</span><span>2 clusters</span></div>
+          <form action="{{ url_for('run_clustering') }}" method="post">
+            <button type="submit">Run Question 3</button>
+          </form>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

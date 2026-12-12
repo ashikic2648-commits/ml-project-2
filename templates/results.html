@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · MC6106</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('index') }}" aria-label="Dashboard home">
+      <span class="brand-mark">ML</span>
+      <span><strong>MC6106</strong><small>Assignment Dashboard</small></span>
+    </a>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">{{ question_category }}</p>
+        <h1>{{ title }}</h1>
+      </div>
+      <a class="back-button" href="{{ url_for('index') }}">← Dashboard</a>
+    </header>
+
+    <main class="results-page">
+      <section class="results-panel">
+        <div class="results-heading">
+          <span class="question-number">{{ question_number }}</span>
+          <div>
+            <p class="card-label">{{ question_category }}</p>
+            <h2>Question {{ question_number }} Results</h2>
+          </div>
+          {% if metric %}
+          <span class="metric">Accuracy {{ metric }}</span>
+          {% endif %}
+          <span class="execution-time">Executed {{ executed_at }}</span>
+        </div>
+
+        <div class="graphs-grid{% if graphs|length == 1 %} graphs-grid-single{% elif question_number == '02' %} networks-grid{% endif %}">
+          {% for graph in graphs %}
+          <article class="graph-card">
+            <h3>{{ graph.title }}</h3>
+            <img src="{{ graph.url }}" alt="{{ graph.title }}">
+          </article>
+          {% endfor %}
+        </div>
+
+        {% for table in tables %}
+        <article class="data-card">
+          <h3>{{ table.title }}</h3>
+          {% if table.subtitle %}<p class="evidence">{{ table.subtitle }}</p>{% endif %}
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>{% for header in table.headers %}<th>{{ header }}</th>{% endfor %}</tr>
+              </thead>
+              <tbody>
+                {% for row in table.rows %}
+                <tr>{% for value in row %}<td>{{ value }}</td>{% endfor %}</tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </article>
+        {% endfor %}
+      </section>
+    </main>
+  </div>
+</body>
+</html>
